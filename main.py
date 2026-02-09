@@ -7,7 +7,15 @@ from functions import banner
 banner.banner()
 while True:
     print (" 1. Gather Data From Google Maps.\n 2. Analize Populer Times.\n 3. Visualize Populer Times.\n 0. Exit\n ")
-    value = int(input("Enter Your Value: "))
+    try:
+        value = int(input("Enter menu option (0, 1, 2, or 3): "))
+    except ValueError as e:
+        msg = str(e)
+        if "/" in msg or "\\" in msg or ".csv" in msg or ".json" in msg or "http" in msg.lower():
+            print("  → Enter a number first (0–3). You'll be asked for the link or filename in the next step.\n")
+        else:
+            print("  → Please enter a number: 0, 1, 2, or 3.\n")
+        continue
     if value == 1:
         link = input("Enter Your Google Map's Link: ")
         print("Sending Data....")
