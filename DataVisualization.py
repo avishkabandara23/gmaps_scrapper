@@ -1,12 +1,18 @@
 import csv
+import os
 import matplotlib.pyplot as plt
+
 def visualize(value_received):
-    value_received = "csv\\"+value_received
+    value_received = value_received.strip()
+    if os.path.dirname(value_received):
+        csv_path = value_received
+    else:
+        csv_path = os.path.join("csv", value_received)
     # Initialize dictionaries to store data for each day
     data = {'Su': [], 'Mo': [], 'Tu': [], 'We': [], 'Th': [], 'Fr': [], 'Sa': []}
 
     # Open the CSV file and read data into the dictionaries
-    with open(value_received, 'r') as file:
+    with open(csv_path, 'r') as file:
         csv_reader = csv.DictReader(file)
         for row in csv_reader:
             day = row['Day']
